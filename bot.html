@@ -1,9 +1,67 @@
-<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>My AI Bot</title><style>body{font-family:Arial;margin:0;background:#f4f6f8}.box{max-width:700px;margin:auto;background:#fff;height:100vh;display:flex;flex-direction:column}h3{padding:15px}#chat{flex:1;overflow:auto;padding:15px}.m{padding:10px;border-radius:10px;margin:8px;background:#e8f5e9}.u{background:#e3f2fd;text-align:right}.row{display:flex}input{flex:1;padding:14px}button{padding:14px 22px;background:#111;color:#fff;border:0}</style></head><body><div class=box><h3>My AI Bot</h3><div id=chat><div class=m>Hello bro, ask me anything.</div></div><div class=row><input id=i placeholder="Type message" onkeydown="if(event.key=='Enter')send()"><button onclick=send()>Send</button></div></div><script>
-async function send(){let t=i.value.trim();if(!t)return;chat.innerHTML+=`<div class="m u">${t}</div>`;i.value='';
-let r='I understand. Connect AI API key in server.js for full AI reply.';
-let s=t.toLowerCase();
-if(s.includes('hello')||s.includes('hi'))r='Hello bro, how can I help?';
-else if(s.includes('price'))r='Share item details, I will help with price.';
-else if(s.includes('money'))r='Best way: solve a real business problem and sell monthly service.';
-chat.innerHTML+=`<div class=m>${r}</div>`;chat.scrollTop=chat.scrollHeight}
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My AI Bot</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#111}
+.box{max-width:760px;margin:auto;background:#fff;height:100dvh;display:flex;flex-direction:column}
+header{padding:16px;border-bottom:1px solid #e5e7eb}h1{font-size:20px;margin:0}header p{margin:4px 0 0;color:#666;font-size:13px}
+#chat{flex:1;overflow:auto;padding:16px;background:#fafafa}.m{max-width:85%;width:fit-content;padding:11px 13px;border-radius:14px;margin:8px 0;background:#e8f5e9;white-space:pre-wrap;line-height:1.45}
+.u{background:#e3f2fd;margin-left:auto}.row{display:flex;gap:8px;padding:12px;border-top:1px solid #e5e7eb;background:#fff}
+input{flex:1;padding:14px;border:1px solid #ccc;border-radius:10px;font-size:16px}button{padding:14px 22px;background:#111;color:#fff;border:0;border-radius:10px;font-size:16px}
+button:disabled{opacity:.55}
+</style>
+</head>
+<body>
+<div class="box">
+<header><h1>My AI Bot</h1><p>Ask me anything.</p></header>
+<div id="chat"><div class="m">Hello bro, ask me anything.</div></div>
+<div class="row">
+<input id="i" placeholder="Type message" autocomplete="off">
+<button id="sendBtn" onclick="send()">Send</button>
+</div>
+</div>
+<script>
+const chat=document.getElementById('chat');
+const input=document.getElementById('i');
+const sendBtn=document.getElementById('sendBtn');
+function add(text,user=false){
+  const div=document.createElement('div');
+  div.className='m'+(user?' u':'');
+  div.textContent=text;
+  chat.appendChild(div);
+  chat.scrollTop=chat.scrollHeight;
+  return div;
+}
+async function send(){
+  const text=input.value.trim();
+  if(!text)return;
+  add(text,true);
+  input.value='';
+  sendBtn.disabled=true;
+  const waiting=add('Thinking...');
+  try{
+    const response=await fetch('/api/chat',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message:text})
+    });
+    const data=await response.json().catch(()=>({}));
+    waiting.textContent=data.reply||data.error||'No reply. Please try again.';
+  }catch(error){
+    waiting.textContent='Connection error. Please try again.';
+  }finally{
+    sendBtn.disabled=false;
+    input.focus();
+    chat.scrollTop=chat.scrollHeight;
+  }
+}
+input.addEventListener('keydown',event=>{
+  if(event.key==='Enter')send();
+});
+input.focus();
+</script>
+</body>
+</html>
