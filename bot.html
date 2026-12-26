@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>My AI Bot</title><style>body{font-family:Arial;margin:0;background:#f4f6f8}.box{max-width:700px;margin:auto;background:#fff;height:100vh;display:flex;flex-direction:column}h3{padding:15px}#chat{flex:1;overflow:auto;padding:15px}.m{padding:10px;border-radius:10px;margin:8px;background:#e8f5e9}.u{background:#e3f2fd;text-align:right}.row{display:flex}input{flex:1;padding:14px}button{padding:14px 22px;background:#111;color:#fff;border:0}</style></head><body><div class=box><h3>My AI Bot</h3><div id=chat><div class=m>Hello bro, ask me anything.</div></div><div class=row><input id=i placeholder="Type message" onkeydown="if(event.key=='Enter')send()"><button onclick=send()>Send</button></div></div><script>
+async function send(){let t=i.value.trim();if(!t)return;chat.innerHTML+=`<div class="m u">${t}</div>`;i.value='';
+let r='I understand. Connect AI API key in server.js for full AI reply.';
+let s=t.toLowerCase();
+if(s.includes('hello')||s.includes('hi'))r='Hello bro, how can I help?';
+else if(s.includes('price'))r='Share item details, I will help with price.';
+else if(s.includes('money'))r='Best way: solve a real business problem and sell monthly service.';
+chat.innerHTML+=`<div class=m>${r}</div>`;chat.scrollTop=chat.scrollHeight}
+</script></body></html>
