@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthedRouteImport } from './routes/_authed'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as BotRouteImport } from './routes/bot'
 import { Route as AuthedIndexRouteImport } from './routes/_authed/index'
 import { Route as AuthedAssistantsRouteImport } from './routes/_authed/assistants'
 import { Route as AuthedModelsRouteImport } from './routes/_authed/models'
@@ -19,6 +20,7 @@ import { Route as AuthedSettingsRouteImport } from './routes/_authed/settings'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiModelsRouteImport } from './routes/api/models'
 import { Route as ApiStatusRouteImport } from './routes/api/status'
+import { Route as ApiPublicChatRouteImport } from './routes/api/public-chat'
 import { Route as AuthedCIdRouteImport } from './routes/_authed/c.$id'
 import { Route as ApiAttachmentsIdRouteImport } from './routes/api/attachments.$id'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
@@ -35,6 +37,11 @@ const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BotRoute = BotRouteImport.update({
+  id: '/bot',
+  path: '/bot',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthedIndexRoute = AuthedIndexRouteImport.update({
@@ -72,6 +79,11 @@ const ApiStatusRoute = ApiStatusRouteImport.update({
   path: '/api/status',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicChatRoute = ApiPublicChatRouteImport.update({
+  id: '/api/public-chat',
+  path: '/api/public-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthedCIdRoute = AuthedCIdRouteImport.update({
   id: '/c/$id',
   path: '/c/$id',
@@ -92,12 +104,14 @@ export interface FileRoutesByFullPath {
   '/': typeof AuthedIndexRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/bot': typeof BotRoute
   '/assistants': typeof AuthedAssistantsRoute
   '/models': typeof AuthedModelsRoute
   '/settings': typeof AuthedSettingsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/models': typeof ApiModelsRoute
   '/api/status': typeof ApiStatusRoute
+  '/api/public-chat': typeof ApiPublicChatRoute
   '/c/$id': typeof AuthedCIdRoute
   '/api/attachments/$id': typeof ApiAttachmentsIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -105,12 +119,14 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/bot': typeof BotRoute
   '/assistants': typeof AuthedAssistantsRoute
   '/models': typeof AuthedModelsRoute
   '/settings': typeof AuthedSettingsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/models': typeof ApiModelsRoute
   '/api/status': typeof ApiStatusRoute
+  '/api/public-chat': typeof ApiPublicChatRoute
   '/': typeof AuthedIndexRoute
   '/c/$id': typeof AuthedCIdRoute
   '/api/attachments/$id': typeof ApiAttachmentsIdRoute
@@ -121,12 +137,14 @@ export interface FileRoutesById {
   '/_authed': typeof AuthedRouteWithChildren
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/bot': typeof BotRoute
   '/_authed/assistants': typeof AuthedAssistantsRoute
   '/_authed/models': typeof AuthedModelsRoute
   '/_authed/settings': typeof AuthedSettingsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/models': typeof ApiModelsRoute
   '/api/status': typeof ApiStatusRoute
+  '/api/public-chat': typeof ApiPublicChatRoute
   '/_authed/': typeof AuthedIndexRoute
   '/_authed/c/$id': typeof AuthedCIdRoute
   '/api/attachments/$id': typeof ApiAttachmentsIdRoute
@@ -138,12 +156,14 @@ export interface FileRouteTypes {
     | '/'
     | '/forgot-password'
     | '/login'
+    | '/bot'
     | '/assistants'
     | '/models'
     | '/settings'
     | '/api/chat'
     | '/api/models'
     | '/api/status'
+    | '/api/public-chat'
     | '/c/$id'
     | '/api/attachments/$id'
     | '/api/auth/$'
@@ -151,12 +171,14 @@ export interface FileRouteTypes {
   to:
     | '/forgot-password'
     | '/login'
+    | '/bot'
     | '/assistants'
     | '/models'
     | '/settings'
     | '/api/chat'
     | '/api/models'
     | '/api/status'
+    | '/api/public-chat'
     | '/'
     | '/c/$id'
     | '/api/attachments/$id'
@@ -166,12 +188,14 @@ export interface FileRouteTypes {
     | '/_authed'
     | '/forgot-password'
     | '/login'
+    | '/bot'
     | '/_authed/assistants'
     | '/_authed/models'
     | '/_authed/settings'
     | '/api/chat'
     | '/api/models'
     | '/api/status'
+    | '/api/public-chat'
     | '/_authed/'
     | '/_authed/c/$id'
     | '/api/attachments/$id'
@@ -182,9 +206,11 @@ export interface RootRouteChildren {
   AuthedRoute: typeof AuthedRouteWithChildren
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
+  BotRoute: typeof BotRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiModelsRoute: typeof ApiModelsRoute
   ApiStatusRoute: typeof ApiStatusRoute
+  ApiPublicChatRoute: typeof ApiPublicChatRoute
   ApiAttachmentsIdRoute: typeof ApiAttachmentsIdRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
@@ -210,6 +236,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bot': {
+      id: '/bot'
+      path: '/bot'
+      fullPath: '/bot'
+      preLoaderRoute: typeof BotRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authed/': {
@@ -261,6 +294,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public-chat': {
+      id: '/api/public-chat'
+      path: '/api/public-chat'
+      fullPath: '/api/public-chat'
+      preLoaderRoute: typeof ApiPublicChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authed/c/$id': {
       id: '/_authed/c/$id'
       path: '/c/$id'
@@ -308,9 +348,11 @@ const rootRouteChildren: RootRouteChildren = {
   AuthedRoute: AuthedRouteWithChildren,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
+  BotRoute: BotRoute,
   ApiChatRoute: ApiChatRoute,
   ApiModelsRoute: ApiModelsRoute,
   ApiStatusRoute: ApiStatusRoute,
+  ApiPublicChatRoute: ApiPublicChatRoute,
   ApiAttachmentsIdRoute: ApiAttachmentsIdRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
